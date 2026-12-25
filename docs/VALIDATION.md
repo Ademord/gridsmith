@@ -1,5 +1,15 @@
 # Review records
 
+## Concepts workspace, local verification
+
+Standalone HTML SHA-256 `d676110196ec582866090b3ac7818896dc6a628c7a01089633029870341209c5`. The reason for a separate workspace is that an editor must be able to change just one role, bring the whole brief to another device and leave the feed untouched. A portable archive supplies the content without relying on a catalog embedded in the app.
+
+In isolated Chromium, the public-fixture tests in `tests/concepts.test.mjs` cover feed creation, replacing a single role, saving notes, swapping content and undoing, offline mobile import, reload, damaged files and concurrent edits. A separate local exercise used original and expanded multi-group archives, a custom landscape format, drag and drop, export and reimport. No personal fixtures are included.
+
+Review found a hidden Help destination on short landscape screens, low contrast for light themes, loss of an early import, stale writes between tabs, discarded form text on failed saves and a two-step swap. The fixes keep navigation reachable and preserve inputs, queue a pending file during startup, and commit the complete edit in one transaction after checking for conflicting changes. Separate retests reproduced the original failures and confirmed the corrected outcomes. The landscape layout also keeps the whole source visible when an unlayered shot has a different aspect ratio.
+
+These are local checks. They exclude physical devices, hosted verification, remote CI and release-download parity.
+
 ## Version 1.2.0: nine additional samples
 
 The owner requested nine more previously unposted photos for the public demo. A separate reviewer reproduced the nine 300 x 400 PNGs from the approved source selection and inspected them against the excluded posted references. Original sample and fictional-reference bytes remain unchanged. The public asset policy accepts exactly 27 approved photos; private source mappings and personal exports are excluded.

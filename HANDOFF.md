@@ -1,5 +1,11 @@
 # Gridsmith handoff
 
+## Concepts workspace
+
+The standalone build now includes a Concepts destination beside Feed. The bundle carries its own cast and scene library so a new format needs no edits to the feed or the public samples. The editor stores project changes separately from the image catalog. A fresh import receives a new local key. Conflicting edits from another tab fail before the current saved project can be replaced. Direction and brief text remain available to copy after a failed save.
+
+Start with `planner_src/concepts.js`, `concept-store.js` and `concept-bundle.js`. The template and scoped styles compile into the same offline app. Run `node --test tests/concepts.test.mjs` and the normal build, browser and release checks. Use only isolated sessions and public fixtures in the repository. See the latest local record in docs/VALIDATION.md. Remote CI, deployment and real-device checks remain open.
+
 ## Current increment: nine more sample photos
 
 Version 1.2.0 adds nine explicitly requested, previously unposted sample photos, bringing the demo to 21 planned, 6 library and 3 fictional posted references. Original sample IDs and reference bytes remain stable. Existing browser layouts remain unchanged until Add sample photos is selected in the invitation or Help; only missing additions are appended, with durable Undo/Redo and a retry if saving fails. Private personal exports remain outside this repository.

@@ -1,0 +1,109 @@
+<dialog
+  id="concept-workspace"
+  aria-label="Concepts"
+  style="
+    padding: 0;
+    border: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100dvh;
+    color: var(--ink);
+    background: var(--bg);
+    overscroll-behavior: contain;
+  "
+>
+  <div id="concept-host"></div>
+</dialog>
+<template id="concept-template">
+  <style>
+    __CONCEPT_CSS__
+  </style>
+  <header>
+    <button data-do="feed" class="tiny back" aria-label="Back to feed">‹ Feed</button>
+    <button data-do="home" class="switcher" title="All concepts">Concepts</button>
+    <div class="bar"></div>
+    <strong id="project-name"></strong>
+    <span class="grow"></span>
+    <small id="saveState" role="status"></small>
+    <button data-do="new" id="new-format" hidden>New format</button
+    ><button data-do="brief" id="briefBtn" hidden>Brief</button>
+    <button data-do="open" class="import" hidden>Import ZIP</button>
+    <button data-do="export" id="export" class="primary" hidden>Export concept <span>↗</span></button>
+    <input type="file" hidden id="file" accept=".zip,application/zip" />
+  </header>
+  <section id="shelf">
+    <div class="welcome">
+      <div class="caption">GRIDSMITH &nbsp; / &nbsp; CONCEPTS</div>
+      <h2>Plan your next shoot</h2>
+      <p>
+        Pair each page with a scene, cast and direction. Keep the whole project together in one portable file.
+      </p>
+      <div class="dropzone">
+        <svg
+          width="34"
+          height="34"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 7h16l2 14H2zM5 3h14M12 10v8m-3-3 3 3 3-3" />
+        </svg>
+        <strong>Drop a concept ZIP here</strong>
+        <span>Imported projects stay separate from your feed.</span>
+        <div class="buttons">
+          <button class="primary" data-do="open">Import concept</button
+          ><button data-do="new">New from feed</button>
+        </div>
+      </div>
+    </div>
+    <div class="shelf-head">
+      <h3>On this device</h3>
+      <small id="total"></small>
+    </div>
+    <div id="saved"></div>
+  </section>
+  <div id="editor" hidden>
+    <main id="casting">
+      <aside class="panel sequence">
+        <div id="groups"></div>
+        <div class="caption"><span>Lineup</span><span id="prog"></span></div>
+        <div id="slots"></div>
+        <button class="foot" data-do="review">Review all <span>↗</span></button>
+      </aside>
+      <section class="stage">
+        <div class="scrollstage">
+          <div id="pageHead"></div>
+          <div id="scene"></div>
+          <div id="takes"></div>
+          <div id="credit"></div>
+        </div>
+      </section>
+      <aside class="panel roster">
+        <div class="rosterTop">
+          <div class="rosterTitle">
+            <h2>Cast</h2>
+            <button class="tiny" data-do="notes">Direction <span id="noted"></span></button>
+          </div>
+          <div id="cast"></div>
+          <div id="mode"></div>
+          <div class="caption"><span>Roster</span><span id="qty"></span></div>
+          <div class="filters">
+            <input
+              type="search"
+              aria-label="Find an actor"
+              placeholder="Find a name or scene"
+              id="q"
+            /><select aria-label="Filter roster" id="filter"></select>
+          </div>
+        </div>
+        <div id="people" class="people"></div>
+      </aside>
+    </main>
+  </div>
+  <dialog id="dlg" aria-labelledby="dialog-title"><div id="body"></div></dialog>
+  <div id="notice" role="status" hidden></div>
+</template>

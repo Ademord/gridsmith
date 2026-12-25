@@ -9,7 +9,7 @@ import math
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ['drafts', 'exports', 'checks', 'workspace', 'detection', 'import-storage', 'import-review', 'themes']
+MODULES = ['drafts', 'exports', 'checks', 'workspace', 'detection', 'import-storage', 'import-review', 'themes', 'concept-bundle', 'concept-store', 'concepts']
 PALETTES = [('#243e41','#bdd9bd'),('#54466a','#c7b4e8'),('#9b5138','#eed1ad'),('#324b78','#b1d4e8'),
             ('#6f7135','#e1e5ac'),('#612f45','#e7b1c1'),('#224f50','#9dd1c6'),('#744d31','#ebcba1')]
 # Canonical encodings preserve the approved HTML across platform PNG/zlib builds.
@@ -74,6 +74,8 @@ def build(check=False):
         raise ValueError('App integration marker changed; update the public build')
     app = app.replace(marker, (ROOT/'demo_src'/'samples.js').read_text(encoding='utf-8')+'\n'+ '\n'.join((src / (name+'.js')).read_text(encoding='utf-8') for name in MODULES)+'\n'+marker, 1)
     html = (src / 'page.html').read_text(encoding='utf-8')
+    extension = (src / 'concepts.html').read_text(encoding='utf-8')
+    html = html.replace('__CONCEPTS__', extension.replace('__CONCEPT_CSS__', (src / 'concepts.css').read_text(encoding='utf-8')))
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; connect-src data: blob:; font-src data:; object-src \'none\'; base-uri \'none\'; form-action \'none\'">')
     for token,name in [('__BASE_CSS__','base.css'),('__DESIGN_CSS__','design.css'),('__IMPORT_CSS__','import-review.css'),('__THEMES_CSS__','themes.css')]:
         html = html.replace(token, (src / name).read_text(encoding='utf-8'))

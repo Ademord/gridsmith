@@ -1,5 +1,10 @@
 # Remaining work
 
+## Concepts follow-up
+
+- Validate concept import, ZIP saving, touch reordering and reload on physical mobile browsers.
+- Before publication, verify the candidate through all browser CI jobs, download comparison and the approved hosted route. Keep personal concept packages outside the tracked tree.
+
 ## Delivery record
 
 The current nine-photo expansion is tracked in the [v1.2.0 release record](https://github.com/Ademord/gridsmith/releases/tag/v1.2.0). It also produced a personal offline export kept outside this repository. The following publication record concerns the earlier release.

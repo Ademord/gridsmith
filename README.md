@@ -12,6 +12,20 @@ The demo starts with **21 planned images, six library images and three posted re
 
 Select **Try a grid import** to review a built-in collage, **Start tour** for the walkthrough, or arrange the samples yourself. Dismiss the invitation for more space; both options remain in **Help**. The [demo guide](DEMO-GUIDE.md) covers both paths.
 
+## Concepts in this checkout
+
+Open **Concepts** in the sidebar or bottom navigation. Drop one original concept ZIP into the planner, or choose **Import concept**. Check the project name, groups, pages, scenes and actor count, then **Import and open**. Each import creates its own local copy. The feed stays intact.
+
+* Choose a group and page. Tap a cast member, then a portrait to replace just that role. Use **+** to add someone. Dragging a portrait to a role works on desktop.
+* Pick another take or use **Change scene**. You can carry the cast into a new scene. Swapping pages moves the content while preserving labels and overlay artwork.
+* Use **Brief** for project direction and group style, **Direction** for a page, and **Review all** to check every group. Casting choices describe a future picture. The reference stays visible.
+* **Export concept** includes the project, readable brief, complete scene and portrait library, and overlays. Check every included image before sharing. This is separate from the feed’s **Save layout** and **Export posts** actions.
+* **New format** reuses the open library with your own page labels and shape. **New from feed** starts a project with explicitly selected pictures and optional headshots. Names come from portrait filenames. Picture files may contain metadata.
+
+The editor understands ordered groups and pages, independent of the particular format. A project can represent a magazine, campaign, show or calendar. It accepts original, uncompressed `concept-bundle/1` ZIPs with `concept.json`, `brief.txt`, local scenes and optional portrait and overlay images. Use JPEG, PNG or WebP, up to 32 megapixels each and 100 MiB for the whole archive. Keep the exported ZIP intact. Projects are saved in browser storage on this device. Export before moving the HTML or clearing storage.
+
+Use the checkout's `demo/index.html` for this feature. The linked v1.2.0 download predates Concepts.
+
 ## Try it locally
 
 Open the downloaded `gridsmith-demo.html` or the checkout's `demo/index.html` in a modern browser. To serve the checkout locally with Node.js 24:
